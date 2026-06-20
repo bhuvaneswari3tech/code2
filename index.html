@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroCalc - Premium Interactive Calculator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background">
+        <!-- Floating ambient light blobs for premium aesthetics -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="calculator-container">
+        <!-- Sidebar / Drawer Toggle & Theme Switches -->
+        <header class="calculator-header">
+            <button class="icon-btn" id="history-toggle" aria-label="View history" title="View History">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </button>
+            
+            <div class="theme-switch-container">
+                <button class="theme-btn active" data-theme-target="dark" title="Dark Glass Theme">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="theme-btn" data-theme-target="light" title="Light Glass Theme">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button class="theme-btn" data-theme-target="cyberpunk" title="Cyberpunk Neon Theme">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+
+            <button class="icon-btn" id="sound-toggle" aria-label="Toggle Sound Effects" title="Mute/Unmute Sounds">
+                <!-- Sound waves SVG, change dynamically in JS -->
+                <svg id="sound-icon-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Display Area -->
+        <div class="calculator-display">
+            <!-- Secondary display for expression history/preview -->
+            <div class="display-history-row">
+                <span id="display-history"></span>
+            </div>
+            <!-- Main display for input/results -->
+            <div class="display-input-row">
+                <span id="display-input">0</span>
+            </div>
+            <!-- Real-time calculation preview -->
+            <div class="display-preview-row">
+                <span id="display-preview"></span>
+            </div>
+        </div>
+
+        <!-- Calculator Keys Pad -->
+        <div class="calculator-pad">
+            <!-- Row 1: Clear and Control actions -->
+            <button class="key key-control" data-key="clear" id="key-ac">AC</button>
+            <button class="key key-control" data-key="clear-entry" id="key-ce">CE</button>
+            <button class="key key-control" data-key="backspace" id="key-backspace" aria-label="Delete">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                    <line x1="18" y1="9" x2="12" y2="15"></line>
+                    <line x1="12" y1="9" x2="18" y2="15"></line>
+                </svg>
+            </button>
+            <button class="key key-operator" data-key="/" id="key-divide">÷</button>
+
+            <!-- Row 2 -->
+            <button class="key key-number" data-key="7" id="key-7">7</button>
+            <button class="key key-number" data-key="8" id="key-8">8</button>
+            <button class="key key-number" data-key="9" id="key-9">9</button>
+            <button class="key key-operator" data-key="*" id="key-multiply">×</button>
+
+            <!-- Row 3 -->
+            <button class="key key-number" data-key="4" id="key-4">4</button>
+            <button class="key key-number" data-key="5" id="key-5">5</button>
+            <button class="key key-number" data-key="6" id="key-6">6</button>
+            <button class="key key-operator" data-key="-" id="key-subtract">−</button>
+
+            <!-- Row 4 -->
+            <button class="key key-number" data-key="1" id="key-1">1</button>
+            <button class="key key-number" data-key="2" id="key-2">2</button>
+            <button class="key key-number" data-key="3" id="key-3">3</button>
+            <button class="key key-operator" data-key="+" id="key-add">+</button>
+
+            <!-- Row 5 -->
+            <button class="key key-control" data-key="toggle-sign" id="key-neg">±</button>
+            <button class="key key-number" data-key="0" id="key-0">0</button>
+            <button class="key key-number" data-key="." id="key-decimal">.</button>
+            <button class="key key-equal" data-key="=" id="key-equals">=</button>
+        </div>
+
+        <!-- History Drawer sliding overlay -->
+        <div class="history-drawer" id="history-drawer">
+            <div class="history-drawer-header">
+                <h3>Calculation History</h3>
+                <button class="icon-btn" id="history-close" aria-label="Close history">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="history-drawer-content" id="history-list">
+                <!-- History items will be inserted here -->
+                <div class="no-history">No history yet</div>
+            </div>
+            <div class="history-drawer-footer">
+                <button class="clear-history-btn" id="clear-history">Clear History</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert toast for error handling -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

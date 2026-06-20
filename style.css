@@ -1,0 +1,822 @@
+/* ==========================================================================
+   AeroCalc - Base Design Tokens & Reset
+   ========================================================================== */
+
+:root {
+    --transition-speed: 0.3s;
+    --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* Font Families */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Share Tech Mono', 'JetBrains Mono', monospace;
+}
+
+/* Theme 1: Dark Glassmorphism (Default) */
+html[data-theme="dark"] {
+    --bg-gradient: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+    --blob-1-color: rgba(99, 102, 241, 0.4);
+    --blob-2-color: rgba(168, 85, 247, 0.3);
+    --blob-3-color: rgba(6, 182, 212, 0.3);
+    
+    --calc-bg: rgba(15, 23, 42, 0.45);
+    --calc-border: rgba(255, 255, 255, 0.08);
+    --calc-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                   inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Button States */
+    --btn-num-bg: rgba(255, 255, 255, 0.03);
+    --btn-num-border: rgba(255, 255, 255, 0.05);
+    --btn-num-text: #f1f5f9;
+    --btn-num-hover: rgba(255, 255, 255, 0.08);
+    
+    --btn-op-bg: rgba(99, 102, 241, 0.15);
+    --btn-op-border: rgba(99, 102, 241, 0.2);
+    --btn-op-text: #a5b4fc;
+    --btn-op-hover: rgba(99, 102, 241, 0.25);
+    
+    --btn-ctrl-bg: rgba(255, 255, 255, 0.06);
+    --btn-ctrl-border: rgba(255, 255, 255, 0.08);
+    --btn-ctrl-text: #cbd5e1;
+    --btn-ctrl-hover: rgba(255, 255, 255, 0.12);
+    
+    --btn-equal-bg: linear-gradient(135deg, #6366f1, #a855f7);
+    --btn-equal-text: #ffffff;
+    --btn-equal-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    
+    --header-btn-hover: rgba(255, 255, 255, 0.08);
+    --drawer-bg: rgba(15, 23, 42, 0.85);
+}
+
+/* Theme 2: Light Glassmorphism */
+html[data-theme="light"] {
+    --bg-gradient: radial-gradient(circle at top left, #eef2f6, #e2e8f0, #cbd5e1);
+    --blob-1-color: rgba(56, 189, 248, 0.25);
+    --blob-2-color: rgba(251, 113, 133, 0.2);
+    --blob-3-color: rgba(253, 224, 71, 0.2);
+    
+    --calc-bg: rgba(255, 255, 255, 0.45);
+    --calc-border: rgba(255, 255, 255, 0.6);
+    --calc-shadow: 0 25px 50px -12px rgba(50, 50, 93, 0.1),
+                   0 1px 3px rgba(0, 0, 0, 0.05),
+                   inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    
+    /* Button States */
+    --btn-num-bg: rgba(255, 255, 255, 0.3);
+    --btn-num-border: rgba(255, 255, 255, 0.5);
+    --btn-num-text: #334155;
+    --btn-num-hover: rgba(255, 255, 255, 0.6);
+    
+    --btn-op-bg: rgba(14, 165, 233, 0.1);
+    --btn-op-border: rgba(14, 165, 233, 0.15);
+    --btn-op-text: #0284c7;
+    --btn-op-hover: rgba(14, 165, 233, 0.2);
+    
+    --btn-ctrl-bg: rgba(0, 0, 0, 0.03);
+    --btn-ctrl-border: rgba(0, 0, 0, 0.05);
+    --btn-ctrl-text: #475569;
+    --btn-ctrl-hover: rgba(0, 0, 0, 0.06);
+    
+    --btn-equal-bg: linear-gradient(135deg, #0ea5e9, #2563eb);
+    --btn-equal-text: #ffffff;
+    --btn-equal-shadow: 0 10px 20px rgba(14, 165, 233, 0.25);
+    
+    --header-btn-hover: rgba(0, 0, 0, 0.04);
+    --drawer-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Theme 3: Cyberpunk Neon */
+html[data-theme="cyberpunk"] {
+    --bg-gradient: #050505;
+    --blob-1-color: transparent;
+    --blob-2-color: transparent;
+    --blob-3-color: transparent;
+    
+    --calc-bg: #0d0d0f;
+    --calc-border: #ff0055;
+    --calc-shadow: 0 0 20px rgba(255, 0, 85, 0.25),
+                   0 0 40px rgba(255, 0, 85, 0.1);
+    
+    --text-primary: #00f0ff;
+    --text-secondary: #ff0055;
+    --text-muted: #6b6b77;
+    
+    /* Button States */
+    --btn-num-bg: #141417;
+    --btn-num-border: #1f1f24;
+    --btn-num-text: #00f0ff;
+    --btn-num-hover: #1e1e24;
+    
+    --btn-op-bg: #00f0ff10;
+    --btn-op-border: #00f0ff40;
+    --btn-op-text: #00f0ff;
+    --btn-op-hover: #00f0ff25;
+    
+    --btn-ctrl-bg: #ff005510;
+    --btn-ctrl-border: #ff005540;
+    --btn-ctrl-text: #ff0055;
+    --btn-ctrl-hover: #ff005525;
+    
+    --btn-equal-bg: #ff0055;
+    --btn-equal-text: #000000;
+    --btn-equal-shadow: 0 0 15px #ff0055, 0 0 30px #ff0055;
+    
+    --header-btn-hover: rgba(255, 0, 85, 0.15);
+    --drawer-bg: #070708;
+}
+
+/* ==========================================================================
+   Global & Reset
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    padding: 20px;
+}
+
+/* Ambient Blobs */
+.app-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Cyberpunk grid overlay */
+html[data-theme="cyberpunk"] .app-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        linear-gradient(rgba(255, 0, 85, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 85, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg) translateY(-30%);
+    animation: grid-scroll 20s linear infinite;
+}
+
+@keyframes grid-scroll {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(-50%); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(0%); }
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.8;
+    transition: background-color 1s ease;
+}
+
+.blob-1 {
+    top: 10%;
+    left: 15%;
+    width: 35vw;
+    height: 35vw;
+    background-color: var(--blob-1-color);
+}
+
+.blob-2 {
+    bottom: 10%;
+    right: 15%;
+    width: 40vw;
+    height: 40vw;
+    background-color: var(--blob-2-color);
+}
+
+.blob-3 {
+    top: 50%;
+    left: 50%;
+    width: 25vw;
+    height: 25vw;
+    transform: translate(-50%, -50%);
+    background-color: var(--blob-3-color);
+}
+
+/* ==========================================================================
+   Calculator Layout
+   ========================================================================== */
+
+.calculator-container {
+    width: 100%;
+    max-width: 380px;
+    height: 720px;
+    background: var(--calc-bg);
+    border: 1px solid var(--calc-border);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-radius: 32px;
+    box-shadow: var(--calc-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: all var(--transition-speed) var(--transition-bounce);
+    z-index: 10;
+}
+
+/* Cyberpunk specific borders */
+html[data-theme="cyberpunk"] .calculator-container {
+    border-width: 2px;
+    box-shadow: var(--calc-shadow);
+}
+
+/* ==========================================================================
+   Header / controls
+   ========================================================================== */
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 8px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--header-btn-hover);
+    transform: scale(1.05);
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+.icon-btn.hidden {
+    display: none;
+}
+
+.theme-switch-container {
+    display: flex;
+    background: var(--btn-ctrl-bg);
+    border: 1px solid var(--btn-ctrl-border);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.theme-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+    color: var(--text-secondary);
+}
+
+.theme-btn.active {
+    background-color: var(--text-primary);
+    color: var(--calc-bg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="cyberpunk"] .theme-btn.active {
+    background-color: #ff0055;
+    color: #000;
+    box-shadow: 0 0 10px #ff0055;
+}
+
+/* ==========================================================================
+   Display Screen
+   ========================================================================== */
+
+.calculator-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 16px 24px 20px;
+    text-align: right;
+    word-break: break-all;
+    overflow: hidden;
+    position: relative;
+}
+
+.calculator-display::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--calc-border), transparent);
+}
+
+.display-history-row {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    min-height: 24px;
+    margin-bottom: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbars for simple clean design */
+.display-history-row::-webkit-scrollbar {
+    display: none;
+}
+
+.display-input-row {
+    font-family: var(--font-mono);
+    font-size: 2.75rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.15;
+    width: 100%;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    transition: font-size 0.15s ease;
+    padding-bottom: 4px;
+}
+
+.display-input-row::-webkit-scrollbar {
+    display: none;
+}
+
+.display-preview-row {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    min-height: 26px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    width: 100%;
+}
+
+.display-preview-row.show {
+    opacity: 0.85;
+    transform: translateY(0);
+}
+
+/* Cyberpunk Glow style */
+html[data-theme="cyberpunk"] .display-input-row {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+html[data-theme="cyberpunk"] .display-history-row {
+    text-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
+}
+
+/* ==========================================================================
+   Keys Pad Grid
+   ========================================================================== */
+
+.calculator-pad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 24px;
+}
+
+.key {
+    border: 1px solid transparent;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 1.35rem;
+    font-weight: 500;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.key::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+.key:active::before {
+    transform: translate(-50%, -50%) scale(2.5);
+    transition: 0s;
+}
+
+.key:hover {
+    transform: translateY(-2px);
+}
+
+.key:active {
+    transform: scale(0.93) translateY(0);
+}
+
+/* Key category themes styling */
+.key-number {
+    background: var(--btn-num-bg);
+    border-color: var(--btn-num-border);
+    color: var(--btn-num-text);
+}
+
+.key-number:hover {
+    background: var(--btn-num-hover);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.key-operator {
+    background: var(--btn-op-bg);
+    border-color: var(--btn-op-border);
+    color: var(--btn-op-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.key-operator:hover {
+    background: var(--btn-op-hover);
+    box-shadow: 0 6px 15px rgba(99, 102, 241, 0.15);
+}
+
+.key-control {
+    background: var(--btn-ctrl-bg);
+    border-color: var(--btn-ctrl-border);
+    color: var(--btn-ctrl-text);
+    font-size: 1.15rem;
+}
+
+.key-control:hover {
+    background: var(--btn-ctrl-hover);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.key-equal {
+    background: var(--btn-equal-bg);
+    color: var(--btn-equal-text);
+    box-shadow: var(--btn-equal-shadow);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.key-equal:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--btn-equal-shadow), 0 8px 25px rgba(99, 102, 241, 0.2);
+}
+
+.key-equal:active {
+    transform: scale(0.95);
+}
+
+/* Custom CSS for key visual feedback during keyboard input */
+.key.kbd-active {
+    transform: scale(0.93);
+    background: var(--btn-num-hover);
+    filter: brightness(1.2);
+}
+
+.key-operator.kbd-active {
+    background: var(--btn-op-hover);
+}
+
+.key-control.kbd-active {
+    background: var(--btn-ctrl-hover);
+}
+
+.key-equal.kbd-active {
+    background: var(--btn-equal-bg);
+    box-shadow: var(--btn-equal-shadow), 0 0 25px rgba(255,255,255,0.4);
+}
+
+/* Cyberpunk theme key custom aesthetics */
+html[data-theme="cyberpunk"] .key {
+    border-radius: 6px;
+    border-width: 1px;
+    text-transform: uppercase;
+}
+
+html[data-theme="cyberpunk"] .key-number {
+    box-shadow: inset 0 0 5px rgba(0, 240, 255, 0.1);
+}
+
+html[data-theme="cyberpunk"] .key-number:hover {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4), inset 0 0 5px rgba(0, 240, 255, 0.2);
+}
+
+html[data-theme="cyberpunk"] .key-operator {
+    box-shadow: inset 0 0 5px rgba(0, 240, 255, 0.2);
+}
+
+html[data-theme="cyberpunk"] .key-operator:hover {
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+
+html[data-theme="cyberpunk"] .key-control {
+    box-shadow: inset 0 0 5px rgba(255, 0, 85, 0.2);
+}
+
+html[data-theme="cyberpunk"] .key-control:hover {
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+}
+
+html[data-theme="cyberpunk"] .key-equal {
+    box-shadow: 0 0 10px #ff0055;
+    border-color: #ff0055;
+}
+
+html[data-theme="cyberpunk"] .key-equal:hover {
+    box-shadow: 0 0 20px #ff0055, 0 0 35px #ff0055;
+}
+
+/* ==========================================================================
+   History Drawer
+   ========================================================================== */
+
+.history-drawer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--drawer-bg);
+    backdrop-filter: blur(35px) saturate(180%);
+    -webkit-backdrop-filter: blur(35px) saturate(180%);
+    border-right: 1px solid var(--calc-border);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.history-drawer.open {
+    transform: translateX(0);
+}
+
+.history-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--calc-border);
+}
+
+.history-drawer-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.history-drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.history-drawer-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-drawer-content::-webkit-scrollbar-thumb {
+    background-color: var(--calc-border);
+    border-radius: 3px;
+}
+
+.history-item {
+    border-bottom: 1px solid var(--calc-border);
+    padding-bottom: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    animation: fade-in-slide 0.3s ease forwards;
+}
+
+.history-item:hover {
+    transform: translateX(4px);
+    opacity: 0.9;
+}
+
+.history-expr {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.history-res {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-all;
+}
+
+.no-history {
+    margin: auto;
+    color: var(--text-muted);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.history-drawer-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--calc-border);
+}
+
+.clear-history-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--btn-ctrl-bg);
+    border: 1px solid var(--btn-ctrl-border);
+    color: var(--btn-ctrl-text);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.clear-history-btn:hover {
+    background: var(--btn-ctrl-hover);
+    color: var(--text-primary);
+}
+
+.clear-history-btn:active {
+    transform: scale(0.98);
+}
+
+@keyframes fade-in-slide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    background: rgba(239, 68, 68, 0.95);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.4);
+    animation: toast-in 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+               toast-out 0.3s ease 2.7s forwards;
+    pointer-events: auto;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+html[data-theme="cyberpunk"] .toast {
+    background: #000;
+    border: 2px solid #ff0055;
+    color: #ff0055;
+    box-shadow: 0 0 15px #ff0055;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toast-out {
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* Helper hidden utility */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-height: 740px) {
+    body {
+        padding: 10px;
+    }
+    .calculator-container {
+        height: 100%;
+        max-height: 640px;
+        border-radius: 24px;
+    }
+    .calculator-display {
+        padding: 10px 20px 10px;
+    }
+    .calculator-pad {
+        padding: 16px;
+        gap: 8px;
+    }
+    .key {
+        border-radius: 14px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 5px;
+    }
+    .calculator-container {
+        border-radius: 20px;
+    }
+    .calculator-pad {
+        padding: 12px;
+        gap: 8px;
+    }
+    .key {
+        border-radius: 12px;
+        font-size: 1.15rem;
+    }
+}
